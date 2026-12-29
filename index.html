@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff8f2">
+<title>あなたのクラスキャラは何タイプ？</title>
+<style>
+:root{--ink:#302b35;--muted:#817987;--pink:#f3a9b8;--lav:#c9b9ef;--yellow:#f7d77c;--mint:#b9dfd0;--paper:#fffdfb;--line:#eee7e4;--shadow:0 14px 40px rgba(75,52,72,.09)}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(145deg,#fff8f2 0%,#f8f4ff 55%,#f2fbf7 100%);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}.shell{width:min(100% - 32px,680px);margin:0 auto;padding:28px 0 56px}.topline{display:flex;justify-content:space-between;align-items:center;color:#928994;font-size:12px;letter-spacing:.12em;font-weight:700}.brand{display:flex;align-items:center;gap:8px}.brandmark{width:28px;height:28px;border-radius:10px;background:linear-gradient(135deg,#f6b9c4,#c8b8ed);display:grid;place-items:center;color:white;font-size:15px}
+.panel{background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.9);border-radius:28px;box-shadow:var(--shadow);padding:clamp(22px,5vw,42px);margin-top:22px}
+.hero{text-align:center;padding-top:38px;padding-bottom:38px}.eyebrow{display:inline-flex;padding:7px 13px;border-radius:99px;background:#fff0f2;color:#ba7183;font-size:11px;font-weight:800;letter-spacing:.12em}.hero h1{font-size:clamp(30px,7vw,48px);line-height:1.25;letter-spacing:-.04em;margin:18px 0 12px}.hero h1 span{background:linear-gradient(transparent 65%,#ffe4a5 65%)}.lead{color:var(--muted);line-height:1.9;font-size:14px;margin:0 auto;max-width:420px}.mascots{display:flex;justify-content:center;gap:10px;margin:28px 0 26px}.mascot{width:65px;height:65px;border-radius:22px;display:grid;place-items:center;font-size:35px;transform:rotate(var(--r))}.m1{background:#fff0d9;--r:-7deg}.m2{background:#fce8ef;--r:4deg}.m3{background:#e8f5ee;--r:-3deg}.m4{background:#eee9ff;--r:7deg}
+.primary{border:0;border-radius:16px;padding:16px 24px;background:#302b35;color:white;font-weight:800;box-shadow:0 8px 18px rgba(48,43,53,.15);transition:transform .15s,opacity .15s}.primary:hover{transform:translateY(-2px)}.primary:disabled{opacity:.35;cursor:not-allowed}.subnote{font-size:11px;color:#a49ba6;margin-top:14px}
+.progress-wrap{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:12px}.progress{height:7px;background:#f0ebef;border-radius:99px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#f2aaba,#bca9e8);border-radius:99px;transition:width .3s}
+.qtag{display:inline-block;margin-top:30px;padding:7px 11px;border-radius:9px;background:#f5f0ff;color:#8771b2;font-size:11px;font-weight:800}.question{font-size:clamp(21px,5vw,28px);line-height:1.55;margin:14px 0 24px;letter-spacing:-.025em}.choices{display:grid;gap:12px}.choice{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:17px;padding:18px 17px;text-align:left;display:flex;gap:13px;align-items:center;line-height:1.65;color:var(--ink);transition:.15s}.choice:hover{border-color:#d6c8ee;background:#fcfaff;transform:translateY(-1px)}.choice .letter{flex:0 0 34px;height:34px;border-radius:11px;background:#f8eff2;color:#b9788b;display:grid;place-items:center;font-weight:900}.choice:nth-child(2) .letter{background:#f0edfa;color:#8977b5}.choice.selected{border-color:#bba8e6;background:#faf8ff;box-shadow:0 0 0 3px #eee8fa}.nav{display:flex;justify-content:space-between;align-items:center;margin-top:25px}.back{border:0;background:transparent;color:#8d8490;padding:12px 4px;font-weight:700}.back:disabled{opacity:.2;cursor:default}
+.result-head{text-align:center}.result-label{font-size:11px;letter-spacing:.18em;color:#a198a4;font-weight:800}.result-emoji{width:138px;height:138px;margin:20px auto 16px;border-radius:42px;display:grid;place-items:center;font-size:78px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}.result-code{display:inline-block;border-radius:99px;padding:7px 13px;background:#f4effb;color:#8874b1;font-size:12px;font-weight:900;letter-spacing:.12em}.result-title{font-size:clamp(28px,7vw,38px);margin:13px 0 8px}.catch{font-weight:800;font-size:17px;margin:0 0 14px}.description{color:var(--muted);font-size:14px;line-height:1.9;max-width:480px;margin:0 auto}.result-section{border-top:1px solid var(--line);margin-top:25px;padding-top:22px}.result-section h3{font-size:13px;margin:0 0 13px}.traits{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.trait{padding:8px 12px;background:#f8f5f5;border-radius:99px;font-size:12px;color:#6f6571}.quote{background:#fff8e9;border-radius:16px;padding:17px;text-align:center;font-weight:800;color:#8b7042}.result-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}.secondary{border:1px solid #e9e1e8;background:#fff;border-radius:14px;padding:14px 10px;font-weight:800;color:#625967}.secondary:hover{background:#faf7fb}.fine{font-size:11px;color:#a49ba6;line-height:1.7;margin-top:20px;text-align:center}
+.hidden{display:none!important}.footer{text-align:center;color:#a49ba6;font-size:11px;margin-top:22px;line-height:1.8}
+@media(max-width:480px){.shell{width:min(100% - 22px,680px);padding-top:18px}.panel{border-radius:23px;padding:22px 18px}.hero{padding-top:30px;padding-bottom:30px}.mascot{width:56px;height:56px;font-size:30px;border-radius:18px}.result-actions{grid-template-columns:1fr}.question{margin-top:12px}}
+@media print{body{background:white}.topline,.footer,.result-actions,.fine{display:none!important}.shell{width:100%;padding:0}.panel{box-shadow:none;border:1px solid #ddd;margin:0}.result-emoji{print-color-adjust:exact}.result-head,.result-section{break-inside:avoid}}
+
+.detail-grid{display:grid;gap:12px}
+.detail-card{background:#faf8fc;border:1px solid var(--line);border-radius:18px;padding:16px 18px;text-align:left}
+.detail-card h4{margin:0 0 6px;font-size:13px;color:#5a4d66;display:flex;align-items:center;gap:6px}
+.detail-card p{margin:0;font-size:13.5px;line-height:1.85;color:var(--ink)}
+.logic-toggle{width:100%;border:1.5px solid #e3daf2;background:#f9f6ff;color:#5a4782;border-radius:16px;padding:14px 18px;font-weight:800;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.logic-box{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;font-size:12.5px;line-height:1.75;color:var(--ink)}
+.logic-table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:12px}
+.logic-table th,.logic-table td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.logic-table th{background:#f7f3fc;color:#4e3e6e;font-weight:800}
+.type-matrix{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:8px;margin-top:10px}
+.type-chip{border:1px solid var(--line);background:#fcfaff;border-radius:12px;padding:8px 10px;font-size:11.5px}
+.type-chip strong{display:block;color:#735ca3;font-size:12px}
+
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topline"><div class="brand"><span class="brandmark">✦</span> CLASS CHARACTER</div><span>16 TYPES · C/W AXIS EDITION</span></div>
+
+  <section id="intro" class="panel hero">
+    <span class="eyebrow">NEW CLASS, NEW YOU!</span>
+    <h1>あなたのクラスキャラは<br><span>何タイプ？</span></h1>
+    <p class="lead">新しいクラスで、あなたはどんな存在になる？<br>12の質問に答えて、あなたのクラスキャラを見つけよう！</p>
+    <div class="mascots" aria-hidden="true">
+      <div class="mascot m1">🦊</div><div class="mascot m2">🐰</div><div class="mascot m3">🐧</div><div class="mascot m4">🐱</div>
+    </div>
+    <button class="primary" id="start">診断スタート　→</button>
+    <div class="subnote">全12問 · 約2分 · ログイン不要</div>
+  </section>
+
+  <section id="quiz" class="panel hidden">
+    <div class="progress-wrap"><span id="step">QUESTION 01 / 12</span><span id="percent">8%</span></div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="qtag" id="axis">交流スタイル（C/W）</div>
+    <h2 class="question" id="question"></h2>
+    <div class="choices" id="choices"></div>
+    <div class="nav"><button class="back" id="back">← 前の質問</button><span class="subnote" style="margin:0">直感で選んでね</span></div>
+  </section>
+
+  <section id="result" class="panel hidden">
+    <div class="result-head">
+      <div class="result-label">YOUR CLASS CHARACTER</div>
+      <div class="result-emoji" id="emoji"></div>
+      <div class="result-code" id="code"></div>
+      <h2 class="result-title" id="name"></h2>
+      <p class="catch" id="catch"></p>
+      <p class="description" id="description"></p>
+    </div>
+    <div class="result-section">
+      <h3>あなたのクラスでの特徴</h3>
+      <div class="traits" id="traits"></div>
+    </div>
+    <div class="result-section">
+      <h3>あなたの口癖</h3>
+      <div class="quote" id="quote"></div>
+    </div>
+    <div class="result-section">
+      <h3>1. あなたはどんなタイプ？</h3>
+      <p class="description" id="message"></p>
+    </div>
+    <div class="result-section">
+      <h3>2. 学校生活での行動例</h3>
+      <div class="detail-grid">
+        <div class="detail-card"><h4>🏫 普段・授業・休み時間・グループ活動</h4><p id="behavior"></p></div>
+      </div>
+    </div>
+    <div class="result-section">
+      <h3>3. 友達作りのアドバイス</h3>
+      <div class="detail-grid">
+        <div class="detail-card"><h4>💬 話しかけ方・仲良くなるヒント</h4><p id="advice"></p></div>
+        <div class="detail-card"><h4>🌱 4. 最初に試してほしいこと</h4><p id="firstStep"></p></div>
+        <div class="detail-card"><h4>✨ 5. 成長のヒント（無理せず意識したいこと）</h4><p id="growth"></p></div>
+      </div>
+    </div>
+    <div class="result-section">
+      <h3>6. 共通判定ロジック表（C / W 軸対応）</h3>
+      <button type="button" class="logic-toggle" id="toggleLogic"><span>判定ロジック・16タイプ一覧を表示／隠す</span><span id="logicArrow">▼</span></button>
+      <div class="logic-box hidden" id="logicBox"></div>
+    </div>
+    <div class="result-actions">
+      <button class="primary" id="share">結果をシェアする</button>
+      <button class="secondary" id="print">カードを印刷する</button>
+      <button class="secondary" id="retry">もう一度診断する</button>
+      <button class="secondary" id="copy">結果テキストをコピー</button>
+    </div>
+    <p class="fine">この診断は学校生活を楽しむためのエンタメコンテンツです。医学的・心理学的な性格検査ではありません。</p>
+  </section>
+  <div class="footer">CLASS CHARACTER TEST · 16 ORIGINAL TYPES<br>自分らしいクラスの過ごし方を見つけよう。</div>
+</div>
+<script>
+const questions = [
+ {axis:"交流スタイル（C/W）",q:"新しいクラスになった初日。あなたはどうする？",a:"自分から近くの人に話しかける",b:"まずは周りの様子を見てみる",x:"C",y:"W"},
+ {axis:"交流スタイル（C/W）",q:"休み時間、どんな過ごし方が好き？",a:"友達と集まっておしゃべりする",b:"仲のいい友達と話すか、自分の時間を楽しむ",x:"C",y:"W"},
+ {axis:"交流スタイル（C/W）",q:"クラスのイベントで、あなたは？",a:"みんなと一緒に盛り上がりたい！",b:"気の合う人と自分らしく楽しみたい",x:"C",y:"W"},
+ {axis:"行動スタイル",q:"グループ活動で、なかなか話が進まないときは？",a:"自分から意見を出して、話を進める",b:"みんなの意見を聞いて、必要なところを手伝う",x:"L",y:"O"},
+ {axis:"行動スタイル",q:"文化祭の準備。あなたがやりたいのは？",a:"企画を考えたり、みんなをまとめたりする役",b:"決まった役割をしっかりこなすサポート役",x:"L",y:"O"},
+ {axis:"行動スタイル",q:"友達同士で遊ぶ予定が決まらないときは？",a:"「ここに行こう！」と自分から提案する",b:"みんなの希望を聞いて、決まるのを待つ",x:"L",y:"O"},
+ {axis:"判断スタイル",q:"友達がテストで失敗して落ち込んでいる。あなたは？",a:"次にどうすればうまくいくか、一緒に考える",b:"まずは気持ちに寄り添って、話を聞く",x:"T",y:"F"},
+ {axis:"判断スタイル",q:"グループで意見が分かれたとき、何を大切にする？",a:"どちらの意見が合理的か、理由を考える",b:"みんなが納得できるか、気持ちを考える",x:"T",y:"F"},
+ {axis:"判断スタイル",q:"友達とケンカしてしまった。仲直りするときは？",a:"何が原因だったのか、きちんと話し合いたい",b:"お互いの気持ちを伝えて、仲直りしたい",x:"T",y:"F"},
+ {axis:"生活スタイル",q:"明日のテスト。あなたはいつ勉強する？",a:"気分が乗ったときに集中して勉強する",b:"前もって計画を立てて勉強する",x:"P",y:"S"},
+ {axis:"生活スタイル",q:"休日に友達と遊ぶときは？",a:"その日の気分で行き先を決めたい",b:"前もって予定を決めておきたい",x:"P",y:"S"},
+ {axis:"生活スタイル",q:"学校の提出物。あなたはどっち？",a:"締め切りが近づくと集中力が上がる",b:"早めに終わらせておくと安心する",x:"P",y:"S"}
+];
+const results = {
+  "CLTP": {
+    "name": "クラスのスター",
+    "emoji": "🦊",
+    "color": "#fff0d9",
+    "catch": "クラスの太陽はあなた！",
+    "desc": "誰とでも自然に話せるあなた。新しい友達を作るのが得意で、気づけばみんなの輪の中心にいることも。楽しいことを見つける才能はクラスNo.1！",
+    "traits": [
+      "友達作りが得意",
+      "新しいことが大好き",
+      "行動力がある"
+    ],
+    "quote": "「面白そう！とりあえずやってみよう！」",
+    "message": "あなたの明るさが、クラスの雰囲気を変えるかも！",
+    "behavior": "初対面では自分から挨拶して場をほぐし、授業では発言やリアクションで空気を動かします。休み時間は複数のグループを行き来し、グループ活動では勢いと企画力で引っ張ります。",
+    "advice": "「そのペンどこで買ったの？」「さっきの課題どうやった？」と短い質問から入ると自然につながります。全員をまとめようとせず、まずは1〜2人と深く話す日を作ると疲れにくくなります。",
+    "firstStep": "昼休みや席替え直後に、近くの席の1人へ一言だけ質問してみる。",
+    "growth": "相手が話す番を少し長めに待つこと。テンポを落とすだけで、より信頼されやすくなります。"
+  },
+  "CLTS": {
+    "name": "みんなの委員長",
+    "emoji": "🐻",
+    "color": "#f3e7d7",
+    "catch": "みんなが頼りにするしっかり者！",
+    "desc": "責任感が強く、みんなをまとめるのが得意。やると決めたことは最後までやり遂げる、クラスの頼れる存在です。",
+    "traits": [
+      "責任感がある",
+      "決断力がある",
+      "計画的に動ける"
+    ],
+    "quote": "「じゃあ、私たちで決めよう！」",
+    "message": "頼られることも多いあなた。たまには誰かに頼ってみてもいいんだよ。",
+    "behavior": "初対面でも礼儀正しく段取りを整え、授業ではノートや提出物を把握しています。休み時間は予定を共有する中心になり、グループ活動では役割分担と進行を任せられやすいです。",
+    "advice": "「係の件なんだけど、相談してもいい？」と頼り方を柔らかくすると距離が縮まります。完璧に抱え込まず、小さな雑談を混ぜると親しみやすさが際立ちます。",
+    "firstStep": "連絡事項のついでに、相手の好きな食べ物や休日の予定をひとつ聞いてみる。",
+    "growth": "「正解を出すこと」より「一緒に笑うこと」を優先する時間を作ってみましょう。"
+  },
+  "CLFP": {
+    "name": "爆笑ムードメーカー",
+    "emoji": "🐥",
+    "color": "#fff4c9",
+    "catch": "笑い声の中心には、いつもあなた！",
+    "desc": "明るくてノリがよく、みんなを笑顔にするタイプ。思いついたらすぐ行動。クラスの空気をパッと明るくします。",
+    "traits": [
+      "ノリがいい",
+      "発想が自由",
+      "場を盛り上げる"
+    ],
+    "quote": "「ねえねえ、これやってみない？」",
+    "message": "あなたの楽しむ力はみんなへのプレゼント。自分のペースも大切に！",
+    "behavior": "初対面でも冗談やリアクションで緊張を解き、授業では意外なツッコミや発想が光ります。休み時間は笑い声が起きる中心になり、グループ活動では発表やアイデア出しを牽引します。",
+    "advice": "共通のネタや流行を共有しつつ、相手の照れや疲れ具合を見てトーンを合わせると一気に仲良くなれます。いつも盛り上げ役にならなくても大丈夫です。",
+    "firstStep": "面白いと思った画像や出来事を、1対1で共有してみる。",
+    "growth": "ふざけられる安心感に加えて、本音や弱音を少し見せると深い友情に育ちます。"
+  },
+  "CLFS": {
+    "name": "みんなの応援団",
+    "emoji": "🐰",
+    "color": "#fce8ef",
+    "catch": "誰かの頑張りを見逃さない優しい人。",
+    "desc": "友達の変化によく気づき、困っている人を放っておけないタイプ。みんなが安心して過ごせるように、自然と気を配っています。",
+    "traits": [
+      "面倒見がいい",
+      "気配り上手",
+      "人を応援できる"
+    ],
+    "quote": "「大丈夫？いつでも話聞くよ！」",
+    "message": "人を支えるのと同じくらい、自分の気持ちも大切にしてね。",
+    "behavior": "初対面でも相手の表情を気遣い、授業では困っている人にそっと声をかけます。休み時間は相談や愚痴が集まりやすく、グループ活動では全員の意見を拾ってまとめてくれます。",
+    "advice": "「昨日の発表よかったね」と具体的な応援を伝えると相手が心を開きやすいです。聞き役に徹しすぎず、自分の希望も小さな声で伝えてOKです。",
+    "firstStep": "頑張っていた友達に、帰り際ひと言だけねぎらいを伝える。",
+    "growth": "「助けること」だけでなく「一緒に楽しむこと」を自分の目的にしてみましょう。"
+  },
+  "COTP": {
+    "name": "アイデア発明家",
+    "emoji": "🐿️",
+    "color": "#e6f4e8",
+    "catch": "その発想、誰も思いつかなかった！",
+    "desc": "好奇心旺盛で、面白いアイデアが次々浮かぶタイプ。みんなと話しながら新しい遊びや企画を生み出します。",
+    "traits": [
+      "アイデア豊富",
+      "好奇心旺盛",
+      "発想がユニーク"
+    ],
+    "quote": "「それ、こうしたら面白くない？」",
+    "message": "ひらめきをどんどん形にしてみよう。あなたの発想が誰かのワクワクにつながるよ。",
+    "behavior": "初対面でも興味があるテーマならすぐ打ち解け、授業では別の角度からの質問が出ます。休み時間は雑談から企画話へ発展し、グループ活動ではユニークな案を出します。",
+    "advice": "「これどう思う？」と未完成のアイデアを投げるのが得意技。細部の詰めは得意な人に任せると、ストレスなく輪が広がります。",
+    "firstStep": "授業の感想や疑問を、隣の人に「俺はこう思ったんだけど」と話してみる。",
+    "growth": "思いつきを最後まで形にしなくても大丈夫。共有した時点で価値があります。"
+  },
+  "COTS": {
+    "name": "クラスの参謀",
+    "emoji": "🦉",
+    "color": "#e8f0fa",
+    "catch": "みんなの作戦を考える頭脳派！",
+    "desc": "冷静に状況を見て、話を整理するのが得意。グループの中で頼れる作戦係として活躍します。",
+    "traits": [
+      "分析が得意",
+      "整理上手",
+      "落ち着いて判断"
+    ],
+    "quote": "「ちょっと整理して考えてみよう。」",
+    "message": "考える力はあなたの武器。思いついたことを気軽に共有してみて。",
+    "behavior": "初対面では相手の話を簡潔に受け止め、授業では要点を押さえて理解します。休み時間は議論やゲーム攻略で存在感を発揮し、グループ活動では構成や手順を設計します。",
+    "advice": "テスト範囲や課題の整理をきっかけにすると、自然と頼られる友達ができます。結論を急がず「まずは聞くね」と前置きすると壁が下がります。",
+    "firstStep": "グループワークで「まず箇条書きにしてみようか」と提案してみる。",
+    "growth": "正しさの追求を少し休んで、理由のない雑談を味わってみましょう。"
+  },
+  "COFP": {
+    "name": "愛され自由人",
+    "emoji": "🐶",
+    "color": "#f5eee5",
+    "catch": "自然体なのに、なぜかみんなに好かれる！",
+    "desc": "気取らず、自分らしく過ごすのが得意。人との距離感も自然で、周りをほっとさせる不思議な魅力があります。",
+    "traits": [
+      "自然体でいられる",
+      "親しみやすい",
+      "柔軟に楽しめる"
+    ],
+    "quote": "「まあ、なんとかなるよ！」",
+    "message": "その自然体があなたの魅力。自分らしい楽しみ方を見つけてね。",
+    "behavior": "初対面でも構えずに挨拶でき、授業では気負わずマイペースに参加します。休み時間は誘われたら乗りつつ自由度が高く、グループ活動では空気を柔らかくします。",
+    "advice": "「暇だったら一緒に帰らない？」のような軽やかな誘いがよく合います。予定を詰め込みすぎないことが、あなたの魅力を保つポイントです。",
+    "firstStep": "気になっているクラスメイトに、購買や自販機へ行くとき声をかけてみる。",
+    "growth": "「ちゃんとしなきゃ」と力む必要はありません。ゆるさが周囲を救っています。"
+  },
+  "COFS": {
+    "name": "みんなの相談役",
+    "emoji": "🐧",
+    "color": "#e4f4ef",
+    "catch": "話を聞いてくれる、安心の存在。",
+    "desc": "聞き上手で気配り上手。みんなの希望を聞きながら、クラスの雰囲気をやさしく整えるタイプです。",
+    "traits": [
+      "聞き上手",
+      "協調性がある",
+      "気配りができる"
+    ],
+    "quote": "「うんうん、それでどうしたの？」",
+    "message": "あなたの優しさは大きな魅力。自分の意見も遠慮せず伝えてみよう。",
+    "behavior": "初対面でも相槌が自然で安心感があり、授業では周囲のペースに合わせて動きます。休み時間は少人数でじっくり話し、グループ活動では対立を和らげる潤滑油になります。",
+    "advice": "相手の話を最後まで受け止める姿勢がそのまま強みです。自分の好きな音楽や本を1つだけ教えておくと、向こうから話しかけやすくなります。",
+    "firstStep": "「最近どう？」と相手主語の一言で会話を始めてみる。",
+    "growth": "相手の機嫌を背負いすぎず、自分の「好き」を1つ主張してみましょう。"
+  },
+  "WLTP": {
+    "name": "隠れた人気者",
+    "emoji": "🐱",
+    "color": "#eee8fa",
+    "catch": "知れば知るほど、好きになるタイプ。",
+    "desc": "最初は少し控えめでも、仲良くなると意外な一面が見えてくる人。自分の考えや好きなものを大切にしています。",
+    "traits": [
+      "自分の世界がある",
+      "親しくなると面白い",
+      "芯がある"
+    ],
+    "quote": "「実は、こういうの好きなんだよね。」",
+    "message": "無理に目立たなくても大丈夫。あなたらしさに気づいてくれる人がいるよ。",
+    "behavior": "初対面では静かに様子を見て、授業では必要な場面で鋭い一言を出します。休み時間は少人数か自分のペースを保ち、グループ活動では核心を突く案を出します。",
+    "advice": "大人数の輪に飛び込むより、席が近い人との1対1の会話が向いています。趣味のワンフレーズを筆箱やノートに忍ばせておくと接点が生まれます。",
+    "firstStep": "休み時間に1人だけ、短い感想やメモを共有してみる。",
+    "growth": "「最初は静かでも、慣れると面白い」というギャップは大きな武器です。"
+  },
+  "WLTS": {
+    "name": "コツコツ優等生",
+    "emoji": "🐇",
+    "color": "#eaf1fb",
+    "catch": "小さな努力を積み重ねる達人！",
+    "desc": "目標に向かってコツコツ取り組める努力家。準備や約束を大切にする、静かに頼れる存在です。",
+    "traits": [
+      "努力家",
+      "几帳面",
+      "約束を守る"
+    ],
+    "quote": "「ちゃんと準備しておいたよ。」",
+    "message": "頑張りすぎなくても大丈夫。休む時間も大切な予定に入れてね。",
+    "behavior": "初対面では丁寧に対応し、授業では予習・復習やメモがしっかりしています。休み時間は落ち着いて過ごし、グループ活動では抜け漏れを防ぐ安心の要になります。",
+    "advice": "「この単元のポイント、一緒に確認しない？」と勉強や課題から入ると無理なく仲良くなれます。全部を完璧にこなさなくても友達はできます。",
+    "firstStep": "提出物やテスト前のちょっとしたコツを、近くの人に教えてみる。",
+    "growth": "結果だけでなく、途中の工夫や感情も言葉にしてみましょう。"
+  },
+  "WLFP": {
+    "name": "不思議な感性派",
+    "emoji": "🦎",
+    "color": "#f0eafa",
+    "catch": "あなたの世界は、ちょっと特別。",
+    "desc": "感受性が豊かで、自分だけの好きやこだわりを持つタイプ。好きなことには夢中になり、独自の視点で世界を楽しみます。",
+    "traits": [
+      "感性が豊か",
+      "好きなことに夢中",
+      "自分らしさを大切にする"
+    ],
+    "quote": "「なんとなく、こっちが好き。」",
+    "message": "その感性を大事にしてね。好きなことを誰かと共有すると新しい発見があるかも。",
+    "behavior": "初対面では距離感を測りつつ、授業では独特の比喩や視点が浮かびます。休み時間は自分の世界を大切にし、グループ活動では世界観づくりや装飾で力を発揮します。",
+    "advice": "無理にクラスの話題に合わせなくても、感性が合う1人との出会いが鍵になります。作品や曲名を短く伝えるだけでも十分です。",
+    "firstStep": "気に入っている曲・イラスト・風景の話を、1文だけで伝えてみる。",
+    "growth": "「変わっている」と隠さず、自分のペースを守れる場所を大切にしましょう。"
+  },
+  "WLFS": {
+    "name": "ほっこり癒やし系",
+    "emoji": "🐑",
+    "color": "#f5eee6",
+    "catch": "そばにいるだけで、なんだか安心。",
+    "desc": "穏やかで優しく、落ち着いた空気を作るタイプ。いつもの友達や慣れた場所を大切にします。",
+    "traits": [
+      "穏やか",
+      "優しい",
+      "安心感がある"
+    ],
+    "quote": "「一緒にいると落ち着くね。」",
+    "message": "あなたのペースで大丈夫。小さな一歩から新しい出会いを楽しんでみよう。",
+    "behavior": "初対面でも威圧感がなく、授業では穏やかに集中します。休み時間は安心できる相手と静かに過ごし、グループ活動では急かさずに場を整える存在です。",
+    "advice": "「一緒にいると落ち着く」と感じる相手と、無理のない頻度で関わるのが一番です。大きな話題がなくても、隣に座るだけで関係が育ちます。",
+    "firstStep": "挨拶に笑顔をひとつ足して、返事だけでも交わしてみる。",
+    "growth": "無理に社交的にならなくてOK。あなたの静けさに救われる人がいます。"
+  },
+  "WOTP": {
+    "name": "天才ひらめき屋",
+    "emoji": "🦝",
+    "color": "#e4f4f2",
+    "catch": "頭の中では、いつも新しい実験中！",
+    "desc": "気になることを深く考え、独自のアイデアを生み出すタイプ。ひとりで考える時間から面白い発見が生まれます。",
+    "traits": [
+      "探究心が強い",
+      "独創的",
+      "考えることが好き"
+    ],
+    "quote": "「それって、そもそも何で？」",
+    "message": "あなたの疑問は新しい発見の入り口。思いついたことを試してみよう。",
+    "behavior": "初対面では観察が中心で、授業では「なぜ？」を掘り下げます。休み時間は思考を整理する時間が多く、グループ活動では誰も思いつかない裏ワザや案を出します。",
+    "advice": "雑談よりも「これってなんでこうなるんだろう？」という問いかけが合います。興味を共有できる相手が見つかると一気に打ち解けます。",
+    "firstStep": "気になった豆知識を、1つだけ友達にクイズ形式で出してみる。",
+    "growth": "考えすぎて動けなくなったら、5分だけ外に出て空気を入れ替えましょう。"
+  },
+  "WOTS": {
+    "name": "冷静な観察者",
+    "emoji": "🦔",
+    "color": "#e8edf5",
+    "catch": "みんなが気づかないことに気づく人。",
+    "desc": "周りをよく見ていて、小さな変化にも気づくタイプ。すぐに発言するより、じっくり考えてから動きます。",
+    "traits": [
+      "観察力がある",
+      "慎重に考える",
+      "細かな変化に気づく"
+    ],
+    "quote": "「それ、前にも同じことがあったね。」",
+    "message": "気づいたことを言葉にすると、周りの人にとって大きなヒントになるよ。",
+    "behavior": "初対面では相手の癖や雰囲気を把握し、授業では流れや伏線をよく見ています。休み時間は一歩引いた位置から見守り、グループ活動ではリスクや抜けに気づきます。",
+    "advice": "「気づいたんだけど、ここ助かるよね」と短い観察を伝えると信頼されます。全員と仲良くしようとせず、信頼できる少数と深くつながりましょう。",
+    "firstStep": "相手の持ち物や工夫に気づいたら、ひと言だけ感想を伝える。",
+    "growth": "観察した結果を心の中だけで終わらせず、安全な相手にだけ共有してみて。"
+  },
+  "WOFP": {
+    "name": "マイワールドクリエイター",
+    "emoji": "🐨",
+    "color": "#e9f2fa",
+    "catch": "好きなことなら、時間を忘れちゃう。",
+    "desc": "自分のペースを大切にし、好きなことに没頭できるタイプ。絵や音楽、ものづくりなど、自分らしい表現が得意です。",
+    "traits": [
+      "集中力がある",
+      "自分のペースを大切にする",
+      "表現することが好き"
+    ],
+    "quote": "「ちょっと自分の世界に入ってた。」",
+    "message": "あなたの好きなことを、少しだけ誰かに見せてみよう。新しい仲間に出会えるかも。",
+    "behavior": "初対面では控えめでも、創作や趣味の話になると目が輝きます。授業では自分のノートや工夫に集中し、グループ活動では資料や表現面で力を発揮します。",
+    "advice": "言葉で説明するのが得意でなくても、作ったものや推しの魅力を少し見せるだけで十分です。自分の充電時間を削らないことが長続きのコツです。",
+    "firstStep": "描いたもの・撮った写真・好きな作品の話を、1つだけ見せてみる。",
+    "growth": "「人前に出すのは恥ずかしい」と思っても、小さな試作品から始めてOK。"
+  },
+  "WOFS": {
+    "name": "陰のサポーター",
+    "emoji": "🦦",
+    "color": "#f2e9e3",
+    "catch": "見えないところで、みんなを支える人。",
+    "desc": "目立つことより、誰かの役に立つことに喜びを感じるタイプ。約束や人とのつながりを大切にする、信頼できる存在です。",
+    "traits": [
+      "サポート上手",
+      "誠実",
+      "人を大切にする"
+    ],
+    "quote": "「できることがあったら言ってね。」",
+    "message": "あなたの支えに助けられている人がいるよ。自分の頑張りにも気づいてあげてね。",
+    "behavior": "初対面では誠実に受け答えし、授業では配り物や片付けなど自然に動きます。休み時間は少人数で穏やかに過ごし、グループ活動では裏方の調整を担います。",
+    "advice": "「手伝おうか？」の一言や、相手の忘れ物・困りごとへの気遣いがそのまま縁になります。自分の感謝も受け取る練習をしてみましょう。",
+    "firstStep": "手伝ったあと、「おつかれさま」と自分の分もねぎらってみる。",
+    "growth": "縁の下の力持ちで終わらず、「これやってみたい」と小さく手を挙げてみて。"
+  }
+};
+let current=0, answers=Array(questions.length).fill(null), finalCode="";
+const $=id=>document.getElementById(id);
+function show(id){["intro","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo({top:0,behavior:"smooth"});}
+function renderQuestion(){
+ const q=questions[current];$("step").textContent=`QUESTION ${String(current+1).padStart(2,"0")} / 12`;
+ $("percent").textContent=`${Math.round((current+1)/12*100)}%`;$("bar").style.width=`${(current+1)/12*100}%`;
+ $("axis").textContent=q.axis;$("question").textContent=q.q;$("choices").innerHTML="";
+ [q.a,q.b].forEach((label,i)=>{const b=document.createElement("button");b.className="choice"+(answers[current]===i?" selected":"");b.innerHTML=`<span class="letter">${i===0?"A":"B"}</span><span></span>`;b.querySelector("span:last-child").textContent=label;b.addEventListener("click",()=>{answers[current]=i;if(current<11){current++;renderQuestion()}else showResult()});$("choices").appendChild(b)});
+ $("back").disabled=current===0;
+}
+function calculate(){
+ const axes=[["C","W"],["L","O"],["T","F"],["P","S"]],code=[];
+ for(let g=0;g<4;g++){let a=0,b=0;for(let j=0;j<3;j++){if(answers[g*3+j]===0)a++;else if(answers[g*3+j]===1)b++}code.push(a>b?axes[g][0]:axes[g][1]);}
+ return code.join("");
+}
+function renderLogicTable(){
+ const axisRows=[
+  ["第1軸：交流スタイル","Q1〜Q3","A=C（Connect：自分から交流を広げる）／B=W（Watch：まず観察し自分のペースで築く）"],
+  ["第2軸：行動スタイル","Q4〜Q6","A=L（Lead：主導する）／B=O（Orbit：協調・支える）"],
+  ["第3軸：判断スタイル","Q7〜Q9","A=T（Think：論理・整理）／B=F（Feel：共感・寄り添い）"],
+  ["第4軸：生活スタイル","Q10〜Q12","A=P（Play：柔軟・気分）／B=S（Steady：計画・着実）"]
+ ];
+ const chips=Object.entries(results).map(([k,v])=>`<div class="type-chip"><strong>${k}</strong>${v.emoji} ${v.name}</div>`).join("");
+ $("logicBox").innerHTML=`
+  <p style="margin:0 0 8px"><strong>集計方法：</strong>各軸3問ずつ集計し、A/Bの多い方の記号を採用して4文字コード（例：CLTP, WLTP）を判定します。</p>
+  <table class="logic-table">
+   <thead><tr><th>軸</th><th>対象質問</th><th>判定基準</th></tr></thead>
+   <tbody>${axisRows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody>
+  </table>
+  <p style="margin:0 0 6px"><strong>16タイプ対応表（C/W 反映済み）：</strong></p>
+  <div class="type-matrix">${chips}</div>
+ `;
+}
+function showResult(){
+ finalCode=calculate();const r=results[finalCode];
+ $("emoji").textContent=r.emoji;$("emoji").style.background=r.color;$("code").textContent=finalCode+" TYPE";
+ $("name").textContent=r.name;$("catch").textContent=r.catch;$("description").textContent=r.desc;
+ $("quote").textContent=r.quote;$("message").textContent=r.message;
+ $("behavior").textContent=r.behavior;$("advice").textContent=r.advice;
+ $("firstStep").textContent=r.firstStep;$("growth").textContent=r.growth;
+ $("traits").innerHTML="";r.traits.forEach(t=>{const s=document.createElement("span");s.className="trait";s.textContent=t;$("traits").appendChild(s)});
+ renderLogicTable();
+ show("result");
+}
+$("toggleLogic").onclick=()=>{
+ const box=$("logicBox");
+ const isHidden=box.classList.toggle("hidden");
+ $("logicArrow").textContent=isHidden?"▼":"▲";
+};
+function resultText(){const r=results[finalCode];return `【あなたのクラスキャラは何タイプ？】\n${r.emoji} ${r.name}（${finalCode}）\n${r.catch}\n最初のステップ：${r.firstStep}\n#クラスキャラ診断 #16タイプ診断`;}
+$("start").onclick=()=>{current=0;answers.fill(null);show("quiz");renderQuestion()};
+$("back").onclick=()=>{if(current>0){current--;renderQuestion()}};
+$("retry").onclick=()=>{$("start").click()};
+$("print").onclick=()=>window.print();
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(resultText());$("copy").textContent="コピーしました！";setTimeout(()=>$("copy").textContent="結果テキストをコピー",1800)}catch(e){window.prompt("この結果をコピーしてください",resultText())}};
+$("share").onclick=async()=>{const data={title:"あなたのクラスキャラは何タイプ？",text:resultText(),url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(resultText()+"\n"+location.href);$("share").textContent="結果をコピーしました";setTimeout(()=>$("share").textContent="結果をシェアする",1800)}}catch(e){}};
+</script>
+</body>
+</html>
